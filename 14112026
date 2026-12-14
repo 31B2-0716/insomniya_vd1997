@@ -1,0 +1,56 @@
+#include <stdio.h>
+#define _USE_MATH_DEFINES
+#include <math.h>
+#include <locale.h>
+
+int task10() {
+    double a, b;
+    double x, y, h, eps;
+    int n, i, mode;
+    FILE *f;
+
+    a = -1;
+    b = 2;
+    eps = 0.00001;
+
+    printf("введите число точек табулирования: ");
+    scanf("%d", &n);
+    if (n < 2) {
+        puts("ошибка: точек должно быть не меньше 2");
+        return 1;
+    }
+    h = (b - a) / (n - 1);
+
+    printf("выберите действие:\n");
+    printf("1) запись в новый файл\n");
+    printf("2) дозапись в существующий\n");
+    scanf("%d", &mode);
+
+    if (mode == 1)
+        f = fopen("temp.txt", "w");
+    else
+        f = fopen("temp.txt", "a");
+
+    if (f == NULL) {
+        puts("не удалось открыть файл temp.txt");
+        return 1;
+    }
+
+    fprintf(f, "      x             y\n");
+    fprintf(f, "--------------------------\n");
+    for (i = 0; i < n; i++) {
+        x = a + i * h;
+        y = pow(x, 4) - 2 * pow(x, 2) + 1;
+        fprintf(f, "%7.2lf %16.4f\n", x, y);
+    }
+    fclose(f);
+
+    puts("результат записан в temp.txt");
+    return 0;
+}
+
+int main() {
+    setlocale(LC_CTYPE, "RUS");
+    task10();
+    return 0;
+}
