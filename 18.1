@@ -1,0 +1,43 @@
+#include <stdio.h>
+#include <locale.h>
+
+int main() {
+    setlocale(LC_CTYPE, "RUS");
+
+    FILE *in;
+    char buf[256];          // буфер для пропуска служебных строк
+    double a;               // очередное число из файла
+    double sum = 0;         // накопленная сумма
+    int n = 0;              // счётчик чисел
+
+    // Открываем файл, созданный в предыдущей программе, на чтение
+    in = fopen("temp.txt", "r");
+    if (in == NULL) {
+        puts("не удалось открыть файл temp.txt");
+        return 1;
+    }
+
+    // Пропускаем заголовок "x y" и строку из тире
+    fgets(buf, sizeof(buf), in);
+    fgets(buf, sizeof(buf), in);
+
+    // Шаг 1 - fscanf читает очередное число; Шаг 2 - sum += a; n++;
+    // Шаг 3 - повторяем, пока fscanf успешно читает (не достигнут конец файла)
+    while (fscanf(in, "%lf", &a) == 1) {
+        sum += a;
+        n++;
+    }
+
+    fclose(in);
+
+    if (n == 0) {
+        puts("в файле нет чисел");
+        return 1;
+    }
+
+    printf("Прочитано чисел: %d\n", n);
+    printf("Сумма: %g\n", sum);
+    printf("Среднее арифметическое: %g\n", sum / n);
+
+    return 0;
+}
