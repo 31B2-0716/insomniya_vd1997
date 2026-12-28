@@ -1,0 +1,92 @@
+#include <stdio.h>
+#include <string.h>
+
+#define MAX_NAME 30   /* длина строки марки */
+#define MAX_DATE 11   /* дата "ГГГГ-ММ-ДД" + завершающий ноль */
+
+/* Структура из работы 11 — грузовик */
+typedef struct {
+    char model[MAX_NAME];     /* марка / модель */
+    char number[MAX_NAME];    /* гос. номер */
+    float capacity;           /* грузоподъёмность, тонн */
+    char date[MAX_DATE];      /* дата регистрации, ГГГГ-ММ-ДД */
+} Truck;
+
+/* Прототипы функций */
+void input_truck(Truck *t);
+int  save_truck(const char *path, const Truck *t);
+void print_truck(const Truck *t);
+
+int main(void)
+{
+    Truck t;
+    const char *path = "trucks.txt";
+
+    printf("=== Запись данных грузовика в файл ===\n");
+    input_truck(&t);
+    print_truck(&t);
+
+    if (save_truck(path, &t))
+        printf("Данные записаны в файл %s\n", path);
+    else
+        printf("Ошибка: не удалось открыть файл %s на запись\n", path);
+
+    return 0;
+}
+
+/* Ввод полей структуры с клавиатуры */
+void input_truck(Truck *t)
+{
+    printf("Марка (модель): ");
+    while (scanf("%29s", t->model) != 1) {
+        printf("Ошибка ввода, повторите: ");
+        while (getchar() != '\n');
+    }
+
+    printf("Гос. номер: ");
+    while (scanf("%29s", t->number) != 1) {
+        printf("Ошибка ввода, повторите: ");
+        while (getchar() != '\n');
+    }
+
+    printf("Грузоподъёмность (тонн): ");
+    while (scanf("%f", &t->capacity) != 1 || t->capacity <= 0) {
+        printf("Ошибка ввода, повторите: ");
+        while (getchar() != '\n');
+    }
+
+    printf("Дата регистрации (ГГГГ-ММ-ДД): ");
+    while (scanf("%10s", t->date) != 1) {
+        printf("Ошибка ввода, повторите: ");
+        while (getchar() != '\n');
+    }
+}
+
+/*
+ * Записывает поля структуры в текстовый файл, по полю на строку.
+ * Возвращает 1 при успехе, 0 — если файл не открылся.
+ */
+int save_truck(const char *path, const Truck *t)
+{
+    FILE *fp = fopen(path, "w");
+    if (fp == NULL)
+        return 0;
+
+    fprintf(fp, "model: %s\n",    t->model);
+    fprintf(fp, "number: %s\n",   t->number);
+    fprintf(fp, "capacity: %.2f\n", t->capacity);
+    fprintf(fp, "date: %s\n",     t->date);
+
+    fclose(fp);
+    return 1;
+}
+
+/* Печать полей структуры на экран */
+void print_truck(const Truck *t)
+{
+    printf("\nЗаписываемые данные:\n");
+    printf("  Марка:             %s\n", t->model);
+    printf("  Гос. номер:        %s\n", t->number);
+    printf("  Грузоподъёмность:  %.2f т\n", t->capacity);
+    printf("  Дата регистрации:  %s\n", t->date);
+}
