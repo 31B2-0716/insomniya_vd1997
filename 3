@@ -1,0 +1,21 @@
+#include <stdio.h>
+
+int main(void)
+{
+    double freq_ghz;  /* chastota, GGc */
+    double cycles;    /* kolichestvo taktov */
+    double time_sec;  /* vremya raboty, sek */
+
+    printf("Vvedite chastotu (GGc): ");
+    scanf("%lf", &freq_ghz);
+
+    printf("Vvedite vremya raboty (sek): ");
+    scanf("%lf", &time_sec);
+
+    cycles = freq_ghz * 1e9 * time_sec;  /* GGc -> Gc i umnozhaem na vremya */
+
+    printf("Kolichestvo taktov: %.0f\n", cycles);
+    printf("Ili v nauchnom formate: %.4e\n", cycles);
+
+    return 0;
+}
